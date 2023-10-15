@@ -1,4 +1,4 @@
-## インストール
+## 【必須】インストール
 ```
 ./vendor/bin/sail composer require laravel/socialite 
 ```

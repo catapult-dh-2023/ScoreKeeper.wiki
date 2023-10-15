@@ -3,6 +3,16 @@
 composer require laravel/socialite 
 ```
 
+## app.phpの編集
+### providers内に以下を追記
+```
+Laravel\Socialite\SocialiteServiceProvider::class
+```
+### aliases内に以下を追記
+```
+'Socialite' => Laravel\Socialite\Facades\Socialite::class
+```
+
 ## .envにクライアントID・クライアントシークレットを書く
 (Slackに記載)
 
@@ -54,15 +64,6 @@ class SnsLoginController extends Controller
 
 ```
 
-## app.phpの編集
-### providers内に以下を追記
-```
-Laravel\Socialite\SocialiteServiceProvider::class
-```
-### aliases内に以下を追記
-```
-'Socialite' => Laravel\Socialite\Facades\Socialite::class
-```
 
 ## routes/web.phpへの追記
 上の方に追記

@@ -87,7 +87,53 @@ Route::get('/auth/google/callback', [SnsLoginController::class, 'authGoogleCallb
     </div>
 ```
 
+## マイグレーション
+Googleのパスワードは保存しないので、tableでNull許容するようにする。
+```
+php artisan make:migration modify_password_column_nullable_in_users_table --table=users
+```
 
+生成されたマイグレーションファイルの中身を以下のように書き換える
+```
+<?php
 
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
+class ModifyPasswordColumnNullableInUsersTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('password')->nullable()->change();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('password')->nullable(false)->change();
+        });
+    }
+}
+```
+
+マイグレーションする。
+```
+php artisan migrate
+```
+
+## 実装確認
+login画面に遷移して、テストする。
 

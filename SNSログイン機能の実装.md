@@ -1,6 +1,6 @@
 ## インストール
 ```
-composer require laravel/socialite 
+./vendor/bin/sail composer require laravel/socialite 
 ```
 
 ## app.phpの編集

@@ -13,7 +13,7 @@ Laravel\Socialite\SocialiteServiceProvider::class
 'Socialite' => Laravel\Socialite\Facades\Socialite::class
 ```
 
-## .envにクライアントID・クライアントシークレットを書く
+## 【必須】.envにクライアントID・クライアントシークレットを書く
 (Slackに記載)
 
 ## config/services.phpでenv情報を参照する
@@ -129,9 +129,10 @@ class ModifyPasswordColumnNullableInUsersTable extends Migration
 }
 ```
 
-マイグレーションする。
+【必須】マイグレーションする。
 ```
-php artisan migrate:fresh
+./vendor/bin/sail php artisan migrate:fresh
+./vendor/bin/sail php artisan migrate:fresh
 ```
 
 ## 実装確認

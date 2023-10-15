@@ -131,7 +131,7 @@ class ModifyPasswordColumnNullableInUsersTable extends Migration
 
 マイグレーションする。
 ```
-php artisan migrate
+php artisan migrate:fresh
 ```
 
 ## 実装確認

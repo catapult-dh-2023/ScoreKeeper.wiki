@@ -1,3 +1,4 @@
+# Google
 ## 【必須】インストール
 ```
 ./vendor/bin/sail composer require laravel/socialite 
@@ -13,7 +14,7 @@ Laravel\Socialite\SocialiteServiceProvider::class
 'Socialite' => Laravel\Socialite\Facades\Socialite::class
 ```
 
-## 【必須】.envにクライアントID・クライアントシークレットを書く
+## 【必須】.envにクライアントID・クライアントシークレット・REDIRECT_URIを書く
 (Slackに記載)
 
 ## config/services.phpでenv情報を参照する
@@ -132,9 +133,24 @@ class ModifyPasswordColumnNullableInUsersTable extends Migration
 【必須】マイグレーションする。
 ```
 ./vendor/bin/sail php artisan migrate:fresh
-./vendor/bin/sail php artisan migrate:fresh
 ```
 
 ## 実装確認
 login画面に遷移して、テストする。
 
+# LINE（検証に必要な項目のみ記載）
+## インストール
+socialiteにはデフォルトではLINEのプロバイダが含まれていないので、別途インストールする。
+```
+./vendor/bin/sail composer require socialiteproviders/line 
+```
+## .envにクライアントID・クライアントシークレット・REDIRECT_URIを書く
+(Slackに記載)
+
+## マイグレーションする。
+```
+./vendor/bin/sail php artisan migrate:fresh
+```
+
+## 実装確認
+キャッシュの影響を避けるため、ブラウザをシークレットモードにしたうえで、login画面に遷移してテストする。

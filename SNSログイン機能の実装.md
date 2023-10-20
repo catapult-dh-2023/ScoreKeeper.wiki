@@ -139,6 +139,9 @@ class ModifyPasswordColumnNullableInUsersTable extends Migration
 login画面に遷移して、テストする。
 
 # LINE（検証に必要な項目のみ記載）
+実装方法は以下を参照
+[https://github.com/SocialiteProviders/Line/tree/4.1.0](https://github.com/SocialiteProviders/Line/tree/4.1.0)
+
 ## インストール
 socialiteにはデフォルトではLINEのプロバイダが含まれていないので、別途インストールする。
 ```
